@@ -1,0 +1,106 @@
+<mat-card class="register-card">
+  <mat-card-header>
+    <mat-card-title>
+      <mat-icon>person_add</mat-icon>
+      Crear Cuenta
+    </mat-card-title>
+  </mat-card-header>
+
+  <mat-divider></mat-divider>
+
+  <mat-card-content>
+    <form autocomplete="off" [formGroup]="myForm" (ngSubmit)="onSubmit()" class="register-form">
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Nombre y apellido</mat-label>
+        <input matInput type="text" placeholder="Ingresa tu nombre completo" formControlName="name" />
+        <mat-icon matSuffix>person</mat-icon>
+        @if(formUtils.isValidField(myForm, 'name')){
+        <mat-error>
+          {{ formUtils.getFieldError(myForm, "name") }}
+        </mat-error>
+        }
+      </mat-form-field>
+
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Email</mat-label>
+        <input matInput type="email" placeholder="Email del usuario" formControlName="email" />
+        <mat-icon matSuffix>email</mat-icon>
+        @if(formUtils.isValidField(myForm, 'email')){
+        <mat-error>
+          {{ formUtils.getFieldError(myForm, "email") }}
+        </mat-error>
+        }
+      </mat-form-field>
+
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Username</mat-label>
+        <input matInput type="text" placeholder="Nombre de usuario" formControlName="username" />
+        <mat-icon matSuffix>account_circle</mat-icon>
+        @if(formUtils.isValidField(myForm, 'username')){
+        <mat-error>
+          {{ formUtils.getFieldError(myForm, "username") }}
+        </mat-error>
+        }
+
+        <mat-hint>Mínimo 6 caracteres</mat-hint>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Password</mat-label>
+        <input matInput appPasswordStrength [type]="hidePassword ? 'password' : 'text'"
+          placeholder="Password de su cuenta" formControlName="password" />
+        <button mat-icon-button matSuffix (click)="togglePasswordVisibility()" type="button">
+          <mat-icon>{{hidePassword ? 'visibility_off' : 'visibility'}}</mat-icon>
+        </button>
+        @if(formUtils.isValidField(myForm, 'password')){
+        <mat-error>
+          {{ formUtils.getFieldError(myForm, "password") }}
+        </mat-error>
+        }
+
+      </mat-form-field>
+
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Confirmar Password</mat-label>
+        <input matInput [type]="hidePassword2 ? 'password' : 'text'" placeholder="Confirmar la contraseña"
+          formControlName="password2" />
+        <button mat-icon-button matSuffix (click)="togglePassword2Visibility()" type="button">
+          <mat-icon>{{hidePassword2 ? 'visibility_off' : 'visibility'}}</mat-icon>
+        </button>
+        @if(formUtils.isValidField(myForm, 'password2')){
+        <mat-error>
+          {{ formUtils.getFieldError(myForm, "password2") }}
+        </mat-error>
+        }
+
+      </mat-form-field>
+
+
+      <div class="password-error">
+        @if(myForm.errors?.['passwordsNotEqual'] && myForm.touched){
+        <mat-icon color="warn">error</mat-icon>
+        <span class="error-text">Las contraseñas no son iguales</span>
+        }
+      </div>
+
+
+      <div class="form-actions">
+        <button mat-raised-button color="primary" type="submit" [disabled]="myForm.invalid || isSubmitting"
+          class="submit-btn">
+          {{isSubmitting ? 'Creando cuenta...' : 'Crear cuenta'}}
+        </button>
+      </div>
+
+
+      <div class="login-link">
+        <p>¿Ya tienes cuenta?
+          <a routerLink="/login" mat-button color="primary">Iniciar sesión</a>
+        </p>
+      </div>
+    </form>
+  </mat-card-content>
+</mat-card>

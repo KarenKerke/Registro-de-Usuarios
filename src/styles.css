@@ -1,1 +1,77 @@
-/* You can add global styles to this file, and also import other style files */
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+  background-color: #f5f5f5;
+}
+
+/* Estilos para SnackBar personalizados */
+.success-snackbar {
+  --mdc-snackbar-container-color: #4caf50 !important;
+  --mdc-snackbar-supporting-text-color: white !important;
+}
+
+.error-snackbar {
+  --mdc-snackbar-container-color: #f44336 !important;
+  --mdc-snackbar-supporting-text-color: white !important;
+}
+
+/* Estilos para el indicador de fortaleza de contraseña */
+.password-strength-indicator {
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+/* Scrollbar personalizado */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a1a1a1;
+}
+
+/* Responsive utilities */
+@media (max-width: 768px) {
+  .mat-mdc-card {
+    margin: 1rem !important;
+  }
+
+  .mat-toolbar {
+    padding: 0 8px !important;
+  }
+
+  .mat-toolbar span,
+  .mat-toolbar button,
+  .mat-toolbar a {
+    font-size: 14px !important;
+  }
+}
+
+/* Animaciones suaves */
+* {
+  transition: box-shadow 0.3s ease;
+}
+
+.mat-mdc-card:hover {
+  box-shadow: 0 8px 16px rgba(0,0,0,0.2) !important;
+}
+
+/* Fix para mat-form-field spacing */
+.mat-mdc-form-field {
+  margin-bottom: 8px;
+}

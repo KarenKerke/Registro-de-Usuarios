@@ -1,0 +1,191 @@
+<mat-toolbar color="primary">
+  <span>Mi Perfil</span>
+  <span class="spacer"></span>
+  <span>Hola, {{ currentUser()?.name || 'Usuario' }}!</span>
+  <button mat-icon-button [matMenuTriggerFor]="menu">
+    <mat-icon>account_circle</mat-icon>
+  </button>
+  <mat-menu #menu="matMenu">
+    <button mat-menu-item (click)="logout()">
+      <mat-icon>logout</mat-icon>
+      <span>Cerrar Sesión</span>
+    </button>
+  </mat-menu>
+</mat-toolbar>
+
+<div class="profile-container">
+  <mat-card class="profile-card">
+    <mat-tab-group [(selectedIndex)]="selectedTabIndex">
+
+      <!-- Ver Información -->
+      <mat-tab label="Mi Información">
+        <div class="tab-content">
+          <div class="user-info">
+            <div class="info-header">
+              <mat-icon class="large-icon" color="primary">person</mat-icon>
+              <h2>Información Personal</h2>
+            </div>
+
+            <div class="info-grid">
+              <div class="info-item">
+                <mat-icon>person</mat-icon>
+                <div>
+                  <label>Nombre completo</label>
+                  <p>{{ currentUser()?.name }}</p>
+                </div>
+              </div>
+
+              <div class="info-item">
+                <mat-icon>email</mat-icon>
+                <div>
+                  <label>Email</label>
+                  <p>{{ currentUser()?.email }}</p>
+                </div>
+              </div>
+
+              <div class="info-item">
+                <mat-icon>account_circle</mat-icon>
+                <div>
+                  <label>Username</label>
+                  <p>{{ currentUser()?.username }}</p>
+                </div>
+              </div>
+
+            </div>
+
+            <div class="action-buttons">
+              <button mat-raised-button color="primary" (click)="goToEditTab()">
+                <mat-icon>edit</mat-icon>
+                Editar Información
+              </button>
+            </div>
+          </div>
+        </div>
+      </mat-tab>
+
+      <!-- Editar Información -->
+      <mat-tab label="Editar Perfil">
+        <div class="tab-content">
+          <form [formGroup]="editForm" (ngSubmit)="onUpdateProfile()" class="edit-form">
+            <h2>
+              <mat-icon>edit</mat-icon>
+              Editar Información
+            </h2>
+
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Nombre y apellido</mat-label>
+              <input matInput type="text" placeholder="Tu nombre completo" formControlName="name" />
+              <mat-icon matSuffix>person</mat-icon>
+              @if(formUtils.isValidField(editForm, 'name')){
+              <mat-error>
+                {{ formUtils.getFieldError(editForm, "name") }}
+              </mat-error>
+              }
+
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Email</mat-label>
+              <input matInput type="email" placeholder="tu@email.com" formControlName="email" />
+              <mat-icon matSuffix>email</mat-icon>
+              @if(formUtils.isValidField(editForm, 'email')){
+              <mat-error>
+                {{ formUtils.getFieldError(editForm, "email") }}
+              </mat-error>
+              }
+
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Username</mat-label>
+              <input matInput type="text" placeholder="Tu nombre de usuario" formControlName="username" />
+              <mat-icon matSuffix>account_circle</mat-icon>
+              @if(formUtils.isValidField(editForm, 'username')){
+              <mat-error>
+                {{ formUtils.getFieldError(editForm, "username") }}
+              </mat-error>
+              }
+              <mat-hint>Mínimo 6 caracteres</mat-hint>
+            </mat-form-field>
+
+            <div class="action-buttons">
+            <button mat-raised-button color="primary" type="submit" [disabled]="editForm.invalid || isUpdating">
+              <mat-icon>{{isUpdating ? 'hourglass_empty' : 'save'}}</mat-icon>
+              {{isUpdating ? 'Guardando...' : 'Guardar Cambios'}}
+            </button>
+            </div>
+          </form>
+        </div>
+      </mat-tab>
+
+      <mat-tab label="Cambiar Contraseña">
+        <div class="tab-content">
+          <form [formGroup]="passwordForm" (ngSubmit)="onChangePassword()" class="password-form">
+            <h2>
+              <mat-icon>lock</mat-icon>
+              Cambiar Contraseña
+            </h2>
+
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Contraseña actual</mat-label>
+              <input matInput [type]="hideCurrentPassword ? 'password' : 'text'" placeholder="Tu contraseña actual"
+                formControlName="currentPassword" />
+              <button mat-icon-button matSuffix (click)="toggleCurrentPasswordVisibility()" type="button">
+                <mat-icon>{{hideCurrentPassword ? 'visibility_off' : 'visibility'}}</mat-icon>
+              </button>
+              @if(formUtils.isValidField(passwordForm, 'currentPassword')){
+              <mat-error>
+                {{ formUtils.getFieldError(passwordForm, "currentPassword") }}
+              </mat-error>
+              }
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Nueva contraseña</mat-label>
+              <input matInput appPasswordStrength [type]="hideNewPassword ? 'password' : 'text'"
+                placeholder="Nueva contraseña" formControlName="newPassword" />
+              <button mat-icon-button matSuffix (click)="toggleNewPasswordVisibility()" type="button">
+                <mat-icon>{{hideNewPassword ? 'visibility_off' : 'visibility'}}</mat-icon>
+              </button>
+              @if(formUtils.isValidField(passwordForm, 'newPassword')){
+              <mat-error>
+                {{ formUtils.getFieldError(passwordForm, "newPassword") }}
+              </mat-error>
+              }
+
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Confirmar nueva contraseña</mat-label>
+              <input matInput [type]="hideConfirmPassword ? 'password' : 'text'"
+                placeholder="Confirma tu nueva contraseña" formControlName="confirmPassword" />
+              <button mat-icon-button matSuffix (click)="toggleConfirmPasswordVisibility()" type="button">
+                <mat-icon>{{hideConfirmPassword ? 'visibility_off' : 'visibility'}}</mat-icon>
+              </button>
+              @if(formUtils.isValidField(passwordForm, 'confirmPassword')){
+              <mat-error>
+                {{ formUtils.getFieldError(passwordForm, "confirmPassword") }}
+              </mat-error>
+              }
+            </mat-form-field>
+
+            <div class="password-error">
+              @if(passwordForm.errors?.['passwordsNotEqual'] && passwordForm.touched){
+              <mat-icon color="warn">error</mat-icon>
+              <span class="error-text">Las contraseñas no coinciden</span>
+              }
+            </div>
+
+            <div class="action-buttons">
+              <button mat-raised-button color="accent" type="submit"
+                [disabled]="passwordForm.invalid || isChangingPassword">
+                {{isChangingPassword ? 'Cambiando...' : 'Cambiar Contraseña'}}
+              </button>
+            </div>
+
+          </form>
+        </div>
+      </mat-tab>
+    </mat-tab-group>
+  </mat-card>
+</div>
